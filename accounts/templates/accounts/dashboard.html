@@ -150,13 +150,13 @@
                         <td class="px-4 py-2 text-sm">{{ emp.email }}</td>
                         <td class="px-4 py-2 text-sm">{{ emp.get_role_display }}</td>
                         <td class="px-4 py-2 text-sm">{{ emp.created_at|date:"d/m/Y" }}</td>
-                      </tr>
+                    </tr>
                     {% empty %}
                     <tr>
                         <td colspan="5" class="text-center py-4 text-gray-500">
                             <i class="fas fa-inbox mr-2"></i>Aucun employé
                         </td>
-                      </tr>
+                    </tr>
                     {% endfor %}
                 </tbody>
             </table>
@@ -181,8 +181,6 @@
             <div class="text-sm text-purple-100">Statistiques avancées</div>
         </a>
     </div>
-
-    
 
     <!-- ==================== MANAGER DASHBOARD ==================== -->
     {% elif role == 'MANAGER' %}
@@ -250,7 +248,8 @@
         <a href="{% url 'accounts:my_team' %}" class="bg-indigo-500 text-white p-4 rounded-lg text-center hover:bg-indigo-600 transition-all">
             <i class="fas fa-users mr-2"></i>Gérer mon équipe
         </a>
-        <a href="#" class="bg-green-500 text-white p-4 rounded-lg text-center hover:bg-green-600 transition-all">
+        <!-- LIEN MODIFIÉ : Valider les congés -->
+        <a href="{% url 'pending_requests' %}" class="bg-green-500 text-white p-4 rounded-lg text-center hover:bg-green-600 transition-all">
             <i class="fas fa-calendar-alt mr-2"></i>Valider les congés
         </a>
     </div>
@@ -356,12 +355,17 @@
     </div>
 
     <!-- Actions employé -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <a href="{% url 'accounts:my_profile' %}" class="bg-indigo-500 text-white p-4 rounded-lg text-center hover:bg-indigo-600 transition-all">
             <i class="fas fa-user-circle mr-2"></i>Voir mon profil complet
         </a>
-        <a href="#" class="bg-green-500 text-white p-4 rounded-lg text-center hover:bg-green-600 transition-all">
+        <!-- LIEN MODIFIÉ : Demander un congé -->
+        <a href="{% url 'request_leave' %}" class="bg-green-500 text-white p-4 rounded-lg text-center hover:bg-green-600 transition-all">
             <i class="fas fa-calendar-plus mr-2"></i>Demander un congé
+        </a>
+        <!-- NOUVEAU LIEN : Mes demandes de congé -->
+        <a href="{% url 'my_requests' %}" class="bg-blue-500 text-white p-4 rounded-lg text-center hover:bg-blue-600 transition-all">
+            <i class="fas fa-list mr-2"></i>Mes demandes de congé
         </a>
     </div>
     {% endif %}
