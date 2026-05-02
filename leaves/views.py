@@ -73,3 +73,43 @@ def reject_leave(request, pk):
         leave_request.save()
         messages.success(request, f'Demande de {leave_request.employee.username} refusée.')
     return redirect('pending_requests')
+
+
+from django.contrib.auth.decorators import user_passes_test
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib import messages
+from decimal import Decimal
+
+from accounts.models import CustomUser, Contract, Payslip
+
+def is_admin(user):
+    return user.role == "ADMIN"
+
+
+@login_required
+@user_passes_test(is_admin)
+def generate_payslip_test(request, employee_id):
+    employee = get_object_or_404(CustomUser, id=employee_id)
+
+    contract = get_object_or_404(Contract, employee=employee)
+
+    # TEST VALUES (we will improve later)
+    bonus = Decimal("100")
+    deduction = Decimal("50")
+
+    net_salary = contract.salary + bonus - deduction
+
+    payslip = Payslip.objects.create(
+        employee=employee,
+        month=4,   # hardcoded for now (April test)
+        year=2026,
+        base_salary=contract.salary,
+        bonus=bonus,
+        deduction=deduction,
+        net_salary=net_salary,
+        is_finalized=True
+    )
+
+    messages.success(request, f"Payslip created for {employee.email}")
+
+    return redirect("dashboard")

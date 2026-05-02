@@ -1,0 +1,15 @@
+<h2>Payslip</h2>
+
+<p><b>Employee:</b> {{ payslip.employee.get_full_name }}</p>
+<p><b>Email:</b> {{ payslip.employee.email }}</p>
+<p><b>Month:</b> {{ payslip.month }}/{{ payslip.year }}</p>
+
+<hr>
+
+<p><b>Base Salary:</b> {{ payslip.base_salary }}</p>
+<p><b>Bonus:</b> {{ payslip.bonus }}</p>
+<p><b>Deduction:</b> {{ payslip.deduction }}</p>
+
+<hr>
+
+<h3>Total: {{ payslip.net_salary }}</h3>

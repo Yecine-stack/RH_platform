@@ -51,4 +51,8 @@ urlpatterns = [
     path('employees/<int:employee_id>/contract/create/', views.contract_create, name='contract_create'),
     path('contract/<int:contract_id>/edit/', views.contract_edit, name='contract_edit'),
     path('contract/<int:contract_id>/', views.contract_detail, name='contract_detail'),
+    path('payslip/test/<int:employee_id>/', views.generate_payslip_test, name='generate_payslip_test'),
+    path('payroll/dashboard/', views.payroll_dashboard, name='payroll_dashboard'),
+    path('payslip/<int:payslip_id>/edit/', views.edit_payslip, name='edit_payslip'),
+    path('payslip/<int:payslip_id>/pdf/', views.payslip_pdf, name='payslip_pdf'),
 ]

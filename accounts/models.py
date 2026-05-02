@@ -124,3 +124,26 @@ class Contract(models.Model):
         if self.probation_end_date:
             return date.today() <= self.probation_end_date
         return False
+
+class Payslip(models.Model):
+    employee = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='payslips')
+
+    month = models.IntegerField()   # 1-12
+    year = models.IntegerField()
+
+    base_salary = models.DecimalField(max_digits=10, decimal_places=2)
+
+    bonus = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    deduction = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
+    net_salary = models.DecimalField(max_digits=10, decimal_places=2)
+
+    is_finalized = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('employee', 'month', 'year')
+
+    def __str__(self):
+        return f"{self.employee.email} - {self.month}/{self.year}"
